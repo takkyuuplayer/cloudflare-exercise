@@ -30,6 +30,18 @@ resource "cloudflare_workers_kv_namespace" "lab" {
   title      = "02-iac-basics"
 }
 
+# Created by hand in the Dashboard (lab 02-4). Generated with cf-terraforming,
+# then renamed and changed to use var.account_id.
+resource "cloudflare_workers_kv_namespace" "manual" {
+  account_id = var.account_id
+  title      = "02-iac-basics-2"
+}
+
+import {
+  to = cloudflare_workers_kv_namespace.manual
+  id = "${var.account_id}/2f50e869b684498c8ec9890f9469612e"
+}
+
 output "kv_namespace_id" {
   value = cloudflare_workers_kv_namespace.lab.id
 }
