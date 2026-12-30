@@ -1,3 +1,4 @@
 [tools]
+"aqua:cloudflare/cf-terraforming" = "latest"
 node = "lts"
 terraform = "latest"
